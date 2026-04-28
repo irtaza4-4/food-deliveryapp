@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Thanks, {{ order.name }}!</h1>
+<p>Order #{{ order.id }} confirmed. Total: Rs{{ "%.2f"|format(order.total) }}</p>
+<p>Delivering to: {{ order.address }}</p>
+<a class="btn" href="{{ url_for('index') }}">Back to menu</a>
+{% endblock %}

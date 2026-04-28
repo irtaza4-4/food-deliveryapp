@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if items %}
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  {% for i in items %}
+  <tr>
+    <td>{{ i.name }}</td>
+    <td>{{ i.quantity }}</td>
+    <td>Rs{{ "%.2f"|format(i.subtotal) }}</td>
+    <td><a href="{{ url_for('remove_from_cart', food_id=i.id) }}">Remove</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<p><strong>Total: Rs{{ "%.2f"|format(total) }}</strong></p>
+<a class="btn" href="{{ url_for('checkout') }}">Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% if orders is defined %}
+  <h2>Past Orders</h2>
+  {% for o in orders %}
+    <div class="card">
+      <strong>Order #{{ o.id }}</strong> — {{ o.name }} — Rs{{ "%.2f"|format(o.total) }}
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
